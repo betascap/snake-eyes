@@ -1,6 +1,6 @@
 /* Snake Eyes service worker: cache-first, fully offline after the first load. */
-const VERSION = '1.7.1-mxz4g81e';
-const FILES = ["./","./assets/pixelify-sans-latin-400-normal-DLrIX9QE.woff2","./assets/pixelify-sans-latin-700-normal-D3Xxx3QE.woff2","./assets/digits-400-CQdW24kw.woff","./assets/press-start-2p-latin-400-normal-_wFEWmAB.woff2","./assets/digits-700-fhpzAMqh.woff","./assets/press-start-2p-latin-400-normal-KLytu4cr.woff","./assets/index-CvwHphxU.css","./assets/index-B8A8ao7g.js","./pixel/table.png","./pixel/shop.png","./pixel/workshop.png","./pixel/paper.png","./manifest.webmanifest","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-512-maskable.png"];
+const VERSION = '1.8.0-mxz6ee7l';
+const FILES = ["./","./assets/pixelify-sans-latin-400-normal-DLrIX9QE.woff2","./assets/digits-700-BWwVo4ej.woff","./assets/digits-400-Bil7hA4N.woff","./assets/pixelify-sans-latin-700-normal-D3Xxx3QE.woff2","./assets/index-BnzTRtCC.css","./assets/index-4ziLvtSU.js","./pixel/table.png","./pixel/shop.png","./pixel/workshop.png","./pixel/paper.png","./manifest.webmanifest","./apple-touch-icon.png","./icon-192.png","./icon-512.png","./icon-512-maskable.png"];
 const CACHE = `snake-eyes-${VERSION}`;
 
 self.addEventListener('install', (e) => {
