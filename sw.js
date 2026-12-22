@@ -1,10 +1,11 @@
 /* Snake Eyes service worker: cache-first, fully offline after the first load. */
-const VERSION = '1.2.0-mxyrgh5t';
-const FILES = ["./","./assets/pixelify-sans-latin-400-normal-DLrIX9QE.woff2","./assets/press-start-2p-latin-400-normal-_wFEWmAB.woff2","./assets/pixelify-sans-latin-700-normal-D3Xxx3QE.woff2","./assets/pixelify-sans-latin-400-normal-JapMNN6Z.woff","./assets/press-start-2p-latin-400-normal-KLytu4cr.woff","./assets/pixelify-sans-latin-700-normal-BctWAS0u.woff","./assets/index-BaDE88mb.css","./assets/index-BWq43K_L.js","./pixel/table.png","./pixel/shop.png","./pixel/workshop.png","./pixel/paper.png","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-512-maskable.png"];
+const VERSION = '1.5.0-mxz31m7w';
+const FILES = ["./","./assets/press-start-2p-latin-400-normal-_wFEWmAB.woff2","./assets/pixelify-sans-latin-400-normal-DLrIX9QE.woff2","./assets/pixelify-sans-latin-700-normal-D3Xxx3QE.woff2","./assets/press-start-2p-latin-400-normal-KLytu4cr.woff","./assets/pixelify-sans-latin-400-normal-JapMNN6Z.woff","./assets/pixelify-sans-latin-700-normal-BctWAS0u.woff","./assets/index-TnhdN3KB.css","./assets/index-CmKaBzIj.js","./pixel/table.png","./pixel/shop.png","./pixel/workshop.png","./pixel/paper.png","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-512-maskable.png"];
 const CACHE = `snake-eyes-${VERSION}`;
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // 'reload' skips the browser's HTTP cache, so an update never stores yesterday's files.
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith('snake-eyes-') && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
